@@ -30,7 +30,7 @@ def reset_shared_state() -> None:
 def create_player(name: str) -> tuple[Player, FakeWebSocket]:
     """Create a player with an in-memory websocket for unit testing."""
     websocket = FakeWebSocket()
-    player = Player.model_construct(websocket=websocket, name=name)
+    player = Player(websocket=websocket, name=name)
     return player, websocket
 
 
