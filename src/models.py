@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict
 logger = logging.getLogger(__name__)
 
 
-class Player(BaseModel):
+class Player:
     """A connected quiz participant backed by a WebSocket."""
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
@@ -17,6 +17,11 @@ class Player(BaseModel):
     websocket: WebSocket
     name: str
     allowed_answer: bool = False
+
+    def __init__(self, websocket: WebSocket, name: str) -> None:
+        self.websocket = websocket
+        self.name = name
+        self.allowed_answer = False
 
     async def send(self, data: dict) -> None:
         """Send a JSON-serializable payload to the player."""
