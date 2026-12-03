@@ -4,7 +4,6 @@ import logging
 from typing import ClassVar
 
 from fastapi import WebSocket
-from pydantic import BaseModel, ConfigDict
 
 logger = logging.getLogger(__name__)
 
@@ -12,13 +11,8 @@ logger = logging.getLogger(__name__)
 class Player:
     """A connected quiz participant backed by a WebSocket."""
 
-    model_config = ConfigDict(arbitrary_types_allowed=True)
-
-    websocket: WebSocket
-    name: str
-    allowed_answer: bool = False
-
     def __init__(self, websocket: WebSocket, name: str) -> None:
+        """Create a new player with a WebSocket connection and a name."""
         self.websocket = websocket
         self.name = name
         self.allowed_answer = False
